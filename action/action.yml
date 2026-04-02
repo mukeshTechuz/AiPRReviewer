@@ -1,0 +1,22 @@
+name: "AiPRReviewer"
+description: "Heuristic PR review + comment"
+inputs:
+  github_token:
+    description: "GitHub token"
+    required: true
+  backend_url:
+    description: "Optional backend URL to generate/store review"
+    required: false
+  min_severity:
+    description: "Minimum severity to comment (0-10). Default 0."
+    required: false
+  ignore_paths:
+    description: "Comma-separated path prefixes to ignore (e.g. dist/,build/,package-lock.json)"
+    required: false
+  mode:
+    description: "review | explain (default review)"
+    required: false
+runs:
+  using: "node20"
+  main: "index.js"
+

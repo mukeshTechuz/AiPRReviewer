@@ -1,0 +1,27 @@
+name: AiPRReviewer
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  pull-requests: write
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Run AiPRReviewer
+        uses: ./action
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          # Optional: send to your backend (for dashboard/history)
+          # backend_url: "http://YOUR_BACKEND_HOST:8090"
+          # Optional policies:
+          # min_severity: "3"
+          # ignore_paths: "dist/,build/,package-lock.json"
+          # mode: "review"
+

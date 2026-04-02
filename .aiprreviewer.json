@@ -1,0 +1,6 @@
+{
+  "minSeverity": 2,
+  "ignorePaths": ["dist/", "build/", "coverage/", "package-lock.json", "yarn.lock"],
+  "mode": "review"
+}
+
